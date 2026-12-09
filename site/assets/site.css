@@ -188,11 +188,11 @@ h1 .muted, h2 .muted { font-weight: 500; }
 }
 
 /* ticker: every episode number rolling by, like a club flyer's line-up */
-.ticker { overflow: hidden; border-block: 1px solid var(--line); background: var(--pink); color: var(--accent-ink); }
-.ticker__track { display: flex; width: max-content; animation: ticker 60s linear infinite; }
+.ticker { overflow: hidden; border-block: 1px solid var(--line); color: var(--muted); }
+.ticker__track { display: flex; width: max-content; animation: ticker 120s linear infinite; }
 .ticker:hover .ticker__track { animation-play-state: paused; }
-.ticker__set { display: flex; align-items: center; gap: 28px; padding: 16px 14px; font-family: var(--display); font-size: clamp(22px, 1.4vw + 14px, 34px); font-weight: 800; font-stretch: 75%; letter-spacing: -0.01em; white-space: nowrap; }
-.ticker__dot { font-size: .6em; }
+.ticker__set { display: flex; align-items: center; gap: 22px; padding: 12px 11px; font-size: 13px; font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
+.ticker__dot { font-size: .7em; color: var(--pink); }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 /* episodes */

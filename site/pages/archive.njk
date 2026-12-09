@@ -2,16 +2,16 @@
 layout: layouts/base.njk
 permalink: /archive/
 title: Archive
-description: "Every post on haxorroxor.com since 2011, by year."
+description: "Haxor & Roxor, 2011 onwards."
 eleventyExcludeFromCollections: true
 ---
 <section class="section section--page" aria-labelledby="archive-h">
   <div class="wrap">
     <header class="page-head" data-enter>
       <p class="label">{{ collections.posts.length }} posts</p>
-      <h1 id="archive-h">The archive. <span class="muted">Every post since 2011.</span></h1>
+      <h1 id="archive-h">Archive.</h1>
     </header>
     {% include "partials/year-list.njk" %}
-    <p class="section__more">Browse by tag: {% for t in collections.tagList | sort(false, false, "name") %}<a class="link" href="/tagged/{{ t.slug }}/">#{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    <p class="section__more">Tags: {% for t in collections.tagList | sort(false, false, "name") %}<a class="link" href="/tagged/{{ t.slug }}/">#{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
   </div>
 </section>

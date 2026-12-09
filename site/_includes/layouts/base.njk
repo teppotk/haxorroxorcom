@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{% set pageTitle = (title + " · " + site.title) if title and title != site.title else site.title + " · House and techno DJ duo from Helsinki" %}
+{% set pageTitle = (title + " · " + site.title) if title and title != site.title else site.title + " · House and techno, Helsinki" %}
 {% set pageDesc = description or site.description %}
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ pageDesc }}">
@@ -42,7 +42,7 @@
   <div class="wrap">
     <p class="closing__mark" aria-hidden="true">Haxor &amp; Roxor</p>
     <div class="closing__grid">
-      <p class="closing__line">Groovy house and techno DJ duo from Helsinki, Finland. Email <a href="mailto:{{ site.links.email }}">{{ site.links.email }}</a>.</p>
+      <p class="closing__line"><a href="mailto:{{ site.links.email }}">{{ site.links.email }}</a></p>
       <ul class="closing__links">
         <li><a href="{{ site.links.podcastSet }}">SoundCloud</a></li>
         <li><a href="{{ site.links.itunes }}">Apple Podcasts</a></li>
@@ -51,7 +51,7 @@
         <li><a href="{{ site.links.twitter }}">Twitter</a></li>
       </ul>
     </div>
-    <p class="closing__legal">Posts and mixes 2011–2024 by Haxor &amp; Roxor. Moved from Tumblr in 2026. Episode audio plays from SoundCloud.</p>
+    <p class="closing__legal">© Haxor &amp; Roxor, Helsinki</p>
   </div>
 </footer>
 </body>

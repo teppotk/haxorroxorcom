@@ -2,15 +2,15 @@
 layout: layouts/base.njk
 permalink: /podcast/
 title: Podcast
-description: "Every Haxor & Roxor Podcast episode, HRP 001 to the latest, with tracklists and audio."
+description: "The Haxor & Roxor Podcast. House and techno from Helsinki."
 eleventyExcludeFromCollections: true
 ---
 <section class="section section--page" aria-labelledby="podcast-h">
   <div class="wrap">
     <header class="page-head" data-enter>
-      <p class="label">Haxor &amp; Roxor Podcast</p>
-      <h1 id="podcast-h">Every episode. <span class="muted">House, tech house and techno, {{ (collections.episodes | last).date | year }} to {{ collections.episodes[0].date | year }}.</span></h1>
-      <p class="page-head__links">Subscribe on <a class="link" href="{{ site.links.podcastSet }}">SoundCloud</a>, <a class="link" href="{{ site.links.itunes }}">Apple Podcasts</a> or by <a class="link" href="{{ site.links.rss }}">RSS</a>. More in <a class="link" href="/podcastinfo/">podcast info &amp; links</a>.</p>
+      <p class="label">HRP 001–{{ collections.episodes[0].data.episode | pad }}</p>
+      <h1 id="podcast-h">Podcast.</h1>
+      <p class="page-head__links"><a class="link" href="{{ site.links.podcastSet }}">SoundCloud</a> · <a class="link" href="{{ site.links.itunes }}">Apple Podcasts</a> · <a class="link" href="{{ site.links.rss }}">RSS</a></p>
     </header>
     <ol class="episodes">
       {% for ep in collections.episodes %}

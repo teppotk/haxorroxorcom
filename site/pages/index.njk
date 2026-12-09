@@ -9,15 +9,15 @@ eleventyExcludeFromCollections: true
 <section class="hero" data-enter aria-labelledby="hero-h">
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <p class="label">Helsinki, since 2011</p>
-      <h1 id="hero-h">House and techno <span class="glow-text">from a Helsinki DJ duo.</span></h1>
-      <p class="hero__lead">Haxor &amp; Roxor have mixed {{ collections.episodes.length }} podcast episodes of grooving house, tech house and techno, from 3-deck studio sets to live nights at Vertigo and M40.</p>
+      <p class="label">Helsinki · since 2011</p>
+      <h1 id="hero-h">House and techno. <span class="glow-text">Helsinki.</span></h1>
+      <p class="hero__lead">Haxor &amp; Roxor. Two DJs, {{ collections.episodes.length }} mixes.</p>
       <div class="hero__actions">
         <button class="btn btn--primary" type="button" data-play-target="hero-player">
           <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>
-          Play HRP {{ latest.data.episode | pad }}
+          Play the latest
         </button>
-        <a class="btn btn--secondary" href="/podcast/">See all episodes</a>
+        <a class="btn btn--secondary" href="/podcast/">All episodes</a>
       </div>
       <div class="hero__player" id="hero-player">
         {% set ep = latest %}{% include "partials/player.njk" %}
@@ -41,7 +41,7 @@ eleventyExcludeFromCollections: true
 
 <section class="section" id="podcast" aria-labelledby="podcast-h">
   <div class="wrap">
-    <h2 id="podcast-h">The podcast. <span class="muted">{{ collections.episodes.length }} episodes, {{ (collections.episodes | last).date | year }} to {{ latest.date | year }}.</span></h2>
+    <h2 id="podcast-h">Podcast. <span class="muted">{{ (collections.episodes | last).date | year }}–{{ latest.date | year }}.</span></h2>
     <ol class="episodes">
       {% for ep in collections.episodes %}
       <li class="episode">
@@ -63,8 +63,8 @@ eleventyExcludeFromCollections: true
 <section class="section section--alt" id="studio" aria-labelledby="studio-h">
   <div class="wrap">
     <div class="split">
-      <h2 id="studio-h">The studio. <span class="muted">As photographed in September 2012.</span></h2>
-      <p class="split__text">Two Native Instruments X1s, a Maschine and an F1, two Novation Dicers, two MacBook Pros and two Technics turntables.</p>
+      <h2 id="studio-h">Studio. <span class="muted">2012.</span></h2>
+      <p class="split__text">Two X1s, a Maschine, an F1, two Dicers, two MacBooks, two Technics.</p>
     </div>
     <a class="wall wall--home" href="{{ studio.url }}" aria-label="Photos from the Haxor & Roxor DJ studio">
       {% for ph in studio.data.photos | batch(6) | first %}<span class="m-zoom"><img src="{{ ph.src }}" alt="" width="{{ ph.width }}" height="{{ ph.height }}" loading="lazy"></span>{% endfor %}
@@ -75,7 +75,7 @@ eleventyExcludeFromCollections: true
 
 <section class="section" id="blog" aria-labelledby="blog-h">
   <div class="wrap">
-    <h2 id="blog-h">From the blog. <span class="muted">Gigs, controller mappings and news.</span></h2>
+    <h2 id="blog-h">Notes. <span class="muted">Gigs and gear.</span></h2>
     <ul class="cards">
       {% for p in collections.posts %}{% if not p.data.episode and p.data.slug != 'picture-from-the-haxor-roxor-dj-studio' %}
       <li>
@@ -88,6 +88,6 @@ eleventyExcludeFromCollections: true
       </li>
       {% endif %}{% endfor %}
     </ul>
-    <p class="section__more"><a class="link" href="/archive/">Every post, by year</a></p>
+    <p class="section__more"><a class="link" href="/archive/">Archive</a></p>
   </div>
 </section>

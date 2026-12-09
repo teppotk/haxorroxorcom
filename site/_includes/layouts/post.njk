@@ -5,7 +5,7 @@ layout: layouts/base.njk
 {% set older = collections.posts | getNextCollectionItem(page) %}
 <article class="post">
   <header class="wrap post__head" data-enter>
-    <p class="label"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time>{% if episode %} · Podcast HRP {{ episode | pad }}{% endif %}</p>
+    <p class="label"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time>{% if episode %} · HRP {{ episode | pad }}{% endif %}</p>
     <h1 class="post__title">{{ title }}</h1>
     {% if audio %}
       {% set ep = { data: { audio: audio, episode: episode, duration: duration } } %}
@@ -33,7 +33,7 @@ layout: layouts/base.njk
   <div class="wrap post__media">
     <div class="video" data-youtube="{{ e.id }}">
       <img src="{{ e.poster }}" alt="" width="480" height="360">
-      <button class="video__play btn btn--primary" type="button">Play video <span class="video__note">from YouTube</span></button>
+      <button class="video__play btn btn--primary" type="button">Play <span class="video__note">YouTube</span></button>
     </div>
   </div>
   {% endif %}{% endfor %}
