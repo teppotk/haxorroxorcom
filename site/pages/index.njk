@@ -10,7 +10,7 @@ eleventyExcludeFromCollections: true
   <div class="wrap hero__grid">
     <div class="hero__text">
       <p class="label">Helsinki, since 2011</p>
-      <h1 id="hero-h">House and techno <span class="muted">from a Helsinki DJ duo.</span></h1>
+      <h1 id="hero-h">House and techno <span class="glow-text">from a Helsinki DJ duo.</span></h1>
       <p class="hero__lead">Haxor &amp; Roxor have mixed {{ collections.episodes.length }} podcast episodes of grooving house, tech house and techno, from 3-deck studio sets to live nights at Vertigo and M40.</p>
       <div class="hero__actions">
         <button class="btn btn--primary" type="button" data-play-target="hero-player">
@@ -24,11 +24,20 @@ eleventyExcludeFromCollections: true
         <p class="hero__now"><a class="link" href="{{ latest.url }}">{{ latest.data.title }}</a> · {{ latest.date | year }}</p>
       </div>
     </div>
-    <a class="hero__media m-zoom" href="{{ latest.url }}" aria-label="{{ latest.data.title }}">
-      <img src="{{ latest | cover }}" alt="Cover of {{ latest.data.title }}" width="1400" height="1400" fetchpriority="high">
-    </a>
+    <div class="hero__stage">
+      <span class="hero__glow" aria-hidden="true"></span>
+      <a class="hero__media m-zoom" href="{{ latest.url }}" aria-label="{{ latest.data.title }}">
+        <img src="{{ latest | cover }}" alt="Cover of {{ latest.data.title }}" width="1400" height="1400" fetchpriority="high">
+      </a>
+    </div>
   </div>
 </section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    {% for round in [1, 2] %}<span class="ticker__set">{% for ep in collections.episodes %}<span>HRP {{ ep.data.episode | pad }}</span><span class="ticker__dot">✦</span>{% endfor %}</span>{% endfor %}
+  </div>
+</div>
 
 <section class="section" id="podcast" aria-labelledby="podcast-h">
   <div class="wrap">

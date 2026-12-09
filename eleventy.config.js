@@ -16,6 +16,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({
     'node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2': 'assets/fonts/schibsted-grotesk-latin.woff2',
     'node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-ext-wght-normal.woff2': 'assets/fonts/schibsted-grotesk-latin-ext.woff2',
+    // display face with weight, width and optical-size axes
+    'node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2': 'assets/fonts/bricolage-grotesque-latin.woff2',
+    'node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-standard-normal.woff2': 'assets/fonts/bricolage-grotesque-latin-ext.woff2',
   });
   eleventyConfig.addWatchTarget('site/assets');
 
