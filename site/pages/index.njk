@@ -9,9 +9,9 @@ eleventyExcludeFromCollections: true
 <section class="hero" data-enter aria-labelledby="hero-h">
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <p class="label">Helsinki · since 2011</p>
+      <p class="label">Helsinki</p>
       <h1 id="hero-h">House and techno. <span class="glow-text">Helsinki.</span></h1>
-      <p class="hero__lead">Haxor &amp; Roxor. Two DJs, {{ collections.episodes.length }} mixes.</p>
+      <p class="hero__lead">Haxor &amp; Roxor. Two DJs.</p>
       <div class="hero__actions">
         <button class="btn btn--primary" type="button" data-play-target="hero-player">
           <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>
@@ -35,13 +35,13 @@ eleventyExcludeFromCollections: true
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker__track">
-    {% for round in [1, 2] %}<span class="ticker__set">{% for ep in collections.episodes %}<span>HRP {{ ep.data.episode | pad }}</span><span class="ticker__dot">✦</span>{% endfor %}</span>{% endfor %}
+    {% for round in [1, 2, 3, 4] %}<span class="ticker__set">{% for w in ["House", "Techno", "Tech house", "Helsinki", "Haxor & Roxor"] %}<span>{{ w }}</span><span class="ticker__dot">✦</span>{% endfor %}</span>{% endfor %}
   </div>
 </div>
 
 <section class="section" id="podcast" aria-labelledby="podcast-h">
   <div class="wrap">
-    <h2 id="podcast-h">Podcast. <span class="muted">{{ (collections.episodes | last).date | year }}–{{ latest.date | year }}.</span></h2>
+    <h2 id="podcast-h">Podcast.</h2>
     <ol class="episodes">
       {% for ep in collections.episodes %}
       <li class="episode">
@@ -63,7 +63,7 @@ eleventyExcludeFromCollections: true
 <section class="section section--alt" id="studio" aria-labelledby="studio-h">
   <div class="wrap">
     <div class="split">
-      <h2 id="studio-h">Studio. <span class="muted">2012.</span></h2>
+      <h2 id="studio-h">Studio.</h2>
       <p class="split__text">Two X1s, a Maschine, an F1, two Dicers, two MacBooks, two Technics.</p>
     </div>
     <a class="wall wall--home" href="{{ studio.url }}" aria-label="Photos from the Haxor & Roxor DJ studio">

@@ -20,6 +20,7 @@ const FEED = 'http://feeds.feedburner.com/HaxorRoxorPodcast';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const POSTS_DIR = path.join(ROOT, 'content/posts');
 const MEDIA_DIR = path.join(ROOT, 'content/media');
+const COVERS_DIR = path.join(ROOT, 'content/podcast-covers');
 const FORCE = process.argv.includes('--force');
 const UA = 'Mozilla/5.0 (archive script)';
 
@@ -211,6 +212,18 @@ for (const p of posts) {
   const photos = [];
   const list = p.photos?.length ? p.photos : (p['photo-url-1280'] ? [{ 'photo-url-1280': p['photo-url-1280'], width: p.width, height: p.height }] : []);
   for (const ph of list) photos.push({ src: await download(ph['photo-url-1280'], p.id), width: Math.min(ph.width || 0, 1280) || undefined, height: ph.width ? Math.round(Math.min(ph.width, 1280) * ph.height / ph.width) : undefined });
+
+  // an episode whose cover was lost (HRP 008's lived on the dead mp3 host) takes it from the
+  // owner-supplied covers in content/podcast-covers/ ("... cover 008 ....png")
+  if (!photos.length && num && !/!\[/.test(md)) {
+    const coverFile = (await fs.readdir(COVERS_DIR).catch(() => [])).find((f) => new RegExp(`cover 0*${num}\\b`).test(f));
+    if (coverFile) {
+      const dest = path.join(MEDIA_DIR, p.id, `cover-${String(num).padStart(3, '0')}${path.extname(coverFile).toLowerCase()}`);
+      await fs.mkdir(path.dirname(dest), { recursive: true });
+      await fs.copyFile(path.join(COVERS_DIR, coverFile), dest);
+      photos.push({ src: `/media/${p.id}/${path.basename(dest)}`, width: 1000, height: 1000 });
+    }
+  }
 
   if (p.type === 'video') {
     const id = /embed\/([\w-]+)/.exec(p['video-source'] || '')?.[1] || /v=([\w-]+)/.exec(p['video-source'] || '')?.[1];
