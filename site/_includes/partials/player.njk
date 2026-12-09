@@ -1,0 +1,11 @@
+{# One episode's play control. Expects `ep` (a post with data.audio). Nothing loads until Play. #}
+<div class="player" data-player data-src="{{ ep.data.audio }}" data-title="HRP {{ ep.data.episode | pad }}">
+  <button class="player__btn" type="button" aria-label="Play HRP {{ ep.data.episode | pad }}" aria-pressed="false">
+    <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>
+    <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 4.5h3v11h-3zM11.5 4.5h3v11h-3z"/></svg>
+  </button>
+  <div class="player__track" role="slider" tabindex="0" aria-label="Seek HRP {{ ep.data.episode | pad }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="player__fill"></span>
+  </div>
+  <span class="player__time" data-total="{{ ep.data.duration | durationLabel }}">{{ ep.data.duration | durationLabel }}</span>
+</div>

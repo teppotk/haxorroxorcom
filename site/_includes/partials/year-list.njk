@@ -1,0 +1,14 @@
+{# Expects `posts` (or falls back to collections.posts): rows grouped by year. #}
+{% for y in (posts or collections.posts) | groupByYear %}
+<div class="year">
+  <h2 class="year__h">{{ y.year }}</h2>
+  <ul class="rows">
+    {% for p in y.posts %}
+    <li><a class="row" href="{{ p.url }}">
+      <span class="row__title">{{ p.data.title }}</span>
+      <span class="row__meta">{% if p.data.episode %}HRP {{ p.data.episode | pad }} · {% endif %}<time datetime="{{ p.date | isoDate }}">{{ p.date | longDate }}</time></span>
+    </a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}

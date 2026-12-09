@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{% set pageTitle = (title + " · " + site.title) if title and title != site.title else site.title + " · House and techno DJ duo from Helsinki" %}
+{% set pageDesc = description or site.description %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="{{ 'article' if tumblr_id else 'website' }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ title or site.title }}">
+<meta property="og:description" content="{{ pageDesc }}">
+{% if ogImage %}<meta property="og:image" content="{{ site.url }}{{ ogImage }}">{% endif %}
+<meta name="theme-color" content="#e8e8e3">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script type="module" src="/assets/site.js"></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__mark" href="/" aria-label="Haxor & Roxor, home">Haxor <span>&amp;</span> Roxor</a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="/podcast/"{% if page.url.startsWith('/podcast/') %} aria-current="page"{% endif %}>Podcast</a></li>
+        <li><a href="/archive/"{% if page.url.startsWith('/archive/') %} aria-current="page"{% endif %}>Archive</a></li>
+        <li><a href="/contact/"{% if page.url.startsWith('/contact/') %} aria-current="page"{% endif %}>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="top">
+{{ content | safe }}
+</main>
+<footer class="closing">
+  <div class="wrap">
+    <p class="closing__mark" aria-hidden="true">Haxor &amp; Roxor</p>
+    <div class="closing__grid">
+      <p class="closing__line">Groovy house and techno DJ duo from Helsinki, Finland. Email <a href="mailto:{{ site.links.email }}">{{ site.links.email }}</a>.</p>
+      <ul class="closing__links">
+        <li><a href="{{ site.links.podcastSet }}">SoundCloud</a></li>
+        <li><a href="{{ site.links.itunes }}">Apple Podcasts</a></li>
+        <li><a href="{{ site.links.rss }}">RSS feed</a></li>
+        <li><a href="{{ site.links.facebook }}">Facebook</a></li>
+        <li><a href="{{ site.links.twitter }}">Twitter</a></li>
+      </ul>
+    </div>
+    <p class="closing__legal">Posts and mixes 2011–2024 by Haxor &amp; Roxor. Moved from Tumblr in 2026. Episode audio plays from SoundCloud.</p>
+  </div>
+</footer>
+</body>
+</html>

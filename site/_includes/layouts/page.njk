@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+---
+<article class="post">
+  <header class="wrap post__head" data-enter>
+    <h1 class="post__title">{{ title }}</h1>
+  </header>
+  <div class="wrap">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+  </div>
+</article>

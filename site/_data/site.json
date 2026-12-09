@@ -1,0 +1,22 @@
+{
+  "title": "Haxor & Roxor",
+  "description": "Groovy house and techno DJ duo from Helsinki, Finland.",
+  "url": "https://haxorroxor.com",
+  "lang": "en",
+  "links": {
+    "soundcloud": "https://soundcloud.com/haxorroxor",
+    "podcastSet": "https://soundcloud.com/haxorroxor/sets/haxor-roxor-podcast",
+    "rss": "http://feeds.feedburner.com/HaxorRoxorPodcast",
+    "itunes": "http://itunes.apple.com/fi/podcast/haxor-roxor-podcast/id423386198",
+    "facebook": "http://www.facebook.com/haxorroxor",
+    "twitter": "http://twitter.com/haxorroxor",
+    "email": "roxor.music@gmail.com"
+  },
+  "redirects": {
+    "/facebook/": "http://www.facebook.com/haxorroxor",
+    "/twitter/": "http://twitter.com/haxorroxor",
+    "/itunes/": "http://itunes.apple.com/fi/podcast/haxor-roxor-podcast/id423386198",
+    "/podcastrss/": "http://feeds.feedburner.com/HaxorRoxorPodcast",
+    "/mixes/": "/tagged/mix/"
+  }
+}

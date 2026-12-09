@@ -1,0 +1,56 @@
+---
+layout: layouts/base.njk
+---
+{% set newer = collections.posts | getPreviousCollectionItem(page) %}
+{% set older = collections.posts | getNextCollectionItem(page) %}
+<article class="post">
+  <header class="wrap post__head" data-enter>
+    <p class="label"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time>{% if episode %} · Podcast HRP {{ episode | pad }}{% endif %}</p>
+    <h1 class="post__title">{{ title }}</h1>
+    {% if audio %}
+      {% set ep = { data: { audio: audio, episode: episode, duration: duration } } %}
+      <div class="post__player">{% include "partials/player.njk" %}</div>
+    {% endif %}
+  </header>
+
+  {% if photos and photos.length == 1 %}
+  <div class="wrap post__media">
+    <figure class="frame frame--photo{% if photos[0].width == photos[0].height %} frame--square{% endif %}">
+      {% if photo_link %}<a class="m-zoom" href="{{ photo_link }}">{% endif %}
+      <img src="{{ photos[0].src }}" alt="{{ title }}" width="{{ photos[0].width }}" height="{{ photos[0].height }}" data-enter-media>
+      {% if photo_link %}</a>{% endif %}
+    </figure>
+  </div>
+  {% elif photos and photos.length > 1 %}
+  <div class="wrap post__media">
+    <div class="wall">
+      {% for ph in photos %}<img src="{{ ph.src }}" alt="{{ title }}, photo {{ loop.index }} of {{ photos.length }}" width="{{ ph.width }}" height="{{ ph.height }}" loading="{{ 'eager' if loop.index < 3 else 'lazy' }}">{% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% for e in embeds %}{% if e.kind == 'youtube' %}
+  <div class="wrap post__media">
+    <div class="video" data-youtube="{{ e.id }}">
+      <img src="{{ e.poster }}" alt="" width="480" height="360">
+      <button class="video__play btn btn--primary" type="button">Play video <span class="video__note">from YouTube</span></button>
+    </div>
+  </div>
+  {% endif %}{% endfor %}
+
+  <div class="wrap">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+    {% if tags.length > 1 %}
+    <ul class="tags" aria-label="Tags">
+      {% for t in tags %}{% if t != 'post' %}<li><a href="/tagged/{{ t | tagSlug }}/">#{{ t | lower }}</a></li>{% endif %}{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+
+  <nav class="wrap pager" aria-label="More posts">
+    {% if older %}<a class="card pager__item" href="{{ older.url }}"><span class="label">Older</span><span class="pager__title">{{ older.data.title }}</span></a>{% else %}<span></span>{% endif %}
+    {% if newer %}<a class="card pager__item pager__item--next" href="{{ newer.url }}"><span class="label">Newer</span><span class="pager__title">{{ newer.data.title }}</span></a>{% endif %}
+  </nav>
+</article>

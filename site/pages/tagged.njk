@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.tagList
+  size: 1
+  alias: tag
+permalink: "/tagged/{{ tag.slug }}/"
+eleventyComputed:
+  title: "#{{ tag.name }}"
+eleventyExcludeFromCollections: true
+---
+{% set posts = tag.posts %}
+<section class="section section--page" aria-labelledby="tag-h">
+  <div class="wrap">
+    <header class="page-head" data-enter>
+      <p class="label">{{ posts.length }} post{% if posts.length != 1 %}s{% endif %} tagged</p>
+      <h1 id="tag-h">#{{ tag.name }}</h1>
+    </header>
+    {% include "partials/year-list.njk" %}
+    <p class="section__more"><a class="link" href="/archive/">All posts</a></p>
+  </div>
+</section>
