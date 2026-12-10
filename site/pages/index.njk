@@ -9,9 +9,9 @@ eleventyExcludeFromCollections: true
 <section class="hero" data-enter aria-labelledby="hero-h">
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <p class="label">Helsinki</p>
+      <p class="label">Haxor &amp; Roxor</p>
       <h1 id="hero-h">House and techno. <span class="glow-text">Helsinki.</span></h1>
-      <p class="hero__lead">Haxor &amp; Roxor. Two DJs.</p>
+      <p class="hero__lead">House DJ duo from Helsinki.</p>
       <div class="hero__actions">
         <button class="btn btn--primary" type="button" data-play-target="hero-player">
           <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>
@@ -41,7 +41,8 @@ eleventyExcludeFromCollections: true
 
 <section class="section" id="podcast" aria-labelledby="podcast-h">
   <div class="wrap">
-    <h2 id="podcast-h">Podcast.</h2>
+    <h2 id="podcast-h">Listen to us in our Podcast.</h2>
+    {% include "partials/subscribe.njk" %}
     <ol class="episodes">
       {% for ep in collections.episodes %}
       <li class="episode">
@@ -75,7 +76,7 @@ eleventyExcludeFromCollections: true
 
 <section class="section" id="blog" aria-labelledby="blog-h">
   <div class="wrap">
-    <h2 id="blog-h">Notes. <span class="muted">Gigs and gear.</span></h2>
+    <h2 id="blog-h">Blog.</h2>
     <ul class="cards">
       {% for p in collections.posts %}{% if not p.data.episode and p.data.slug != 'picture-from-the-haxor-roxor-dj-studio' %}
       <li>

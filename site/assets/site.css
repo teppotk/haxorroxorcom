@@ -365,3 +365,17 @@ html.m-enter:not(.m-enter-done) [data-enter] h1:not(.is-entering) { opacity: 0; 
   [data-enter] h1 .w > span, [data-enter] .after { transform: none !important; opacity: 1 !important; }
   .player.is-playing .eq i { transform: scaleY(.7); }
 }
+
+/* Subscribe: small pills under the podcast heading */
+.subscribe { list-style: none; margin: 24px 0 48px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.subscribe__link {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: var(--r-btn);
+  font: 600 14px/1 var(--font); color: var(--ink); text-decoration: none;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  transition: border-color var(--m-out) var(--ease), color var(--m-out) var(--ease), background-color var(--m-out) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .subscribe__link:hover { border-color: var(--pink); color: var(--pink); background: color-mix(in srgb, var(--pink) 8%, transparent); transition-duration: var(--m-in); }
+}
+.subscribe__link:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.section > .wrap > h2:has(+ .subscribe) { margin-bottom: 0; }

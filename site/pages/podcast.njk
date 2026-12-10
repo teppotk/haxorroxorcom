@@ -10,7 +10,7 @@ eleventyExcludeFromCollections: true
     <header class="page-head" data-enter>
       <p class="label">Haxor &amp; Roxor</p>
       <h1 id="podcast-h">Podcast.</h1>
-      <p class="page-head__links"><a class="link" href="{{ site.links.podcastSet }}">SoundCloud</a> · <a class="link" href="{{ site.links.itunes }}">Apple Podcasts</a> · <a class="link" href="{{ site.links.rss }}">RSS</a></p>
+      {% include "partials/subscribe.njk" %}
     </header>
     <ol class="episodes">
       {% for ep in collections.episodes %}

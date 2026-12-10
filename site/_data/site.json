@@ -6,8 +6,8 @@
   "links": {
     "soundcloud": "https://soundcloud.com/haxorroxor",
     "podcastSet": "https://soundcloud.com/haxorroxor/sets/haxor-roxor-podcast",
-    "rss": "http://feeds.feedburner.com/HaxorRoxorPodcast",
-    "itunes": "http://itunes.apple.com/fi/podcast/haxor-roxor-podcast/id423386198",
+    "rss": "https://feeds.feedburner.com/HaxorRoxorPodcast",
+    "itunes": "https://podcasts.apple.com/fi/podcast/haxor-roxor-podcast/id423386198",
     "facebook": "http://www.facebook.com/haxorroxor",
     "twitter": "http://twitter.com/haxorroxor",
     "email": "roxor.music@gmail.com"
@@ -15,8 +15,42 @@
   "redirects": {
     "/facebook/": "http://www.facebook.com/haxorroxor",
     "/twitter/": "http://twitter.com/haxorroxor",
-    "/itunes/": "http://itunes.apple.com/fi/podcast/haxor-roxor-podcast/id423386198",
-    "/podcastrss/": "http://feeds.feedburner.com/HaxorRoxorPodcast",
+    "/itunes/": "https://podcasts.apple.com/fi/podcast/haxor-roxor-podcast/id423386198",
+    "/podcastrss/": "https://feeds.feedburner.com/HaxorRoxorPodcast",
     "/mixes/": "/tagged/mix/"
-  }
+  },
+  "podcastApps": [
+    {
+      "name": "Apple Podcasts",
+      "url": "https://podcasts.apple.com/fi/podcast/haxor-roxor-podcast/id423386198"
+    },
+    {
+      "name": "SoundCloud",
+      "url": "https://soundcloud.com/haxorroxor/sets/haxor-roxor-podcast"
+    },
+    {
+      "name": "Pocket Casts",
+      "url": "https://pocketcasts.com/podcast/haxor-roxor-podcast/782ae2f0-1009-0131-cfcc-723c91aeae46"
+    },
+    {
+      "name": "Overcast",
+      "url": "https://overcast.fm/itunes423386198"
+    },
+    {
+      "name": "Castro",
+      "url": "https://castro.fm/podcast/d0dd0d94-fdd9-4a72-9b27-c13525400ee7"
+    },
+    {
+      "name": "Castbox",
+      "url": "https://castbox.fm/ch/306061"
+    },
+    {
+      "name": "Podcast Addict",
+      "url": "https://podcastaddict.com/feed/https%3A%2F%2Ffeeds.feedburner.com%2FHaxorRoxorPodcast"
+    },
+    {
+      "name": "RSS",
+      "url": "https://feeds.feedburner.com/HaxorRoxorPodcast"
+    }
+  ]
 }
